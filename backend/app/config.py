@@ -27,6 +27,20 @@ SALT = os.getenv("RIDESHIFT_SALT", "rideshift-c1se48")
 SESSION_COOKIE = "rs_admin_session"
 SESSION_TTL_SECONDS = 8 * 60 * 60  # 8 hours
 
+# Cookie phiên across-site: khi frontend và backend nằm trên 2 domain khác nhau
+# (VD *.vercel.app → *.onrender.com), trình duyệt chỉ gửi cookie trong fetch
+# cross-site khi samesite="none" VÀ secure=True. Mặc định giữ nguyên hành vi
+# Docker local (lax / không secure) để deploy cũ không bị ảnh hưởng.
+# Local (same-origin) : không cần đặt gì — lax hoạt động bình thường.
+# Vercel + Render     : SESSION_COOKIE_SAMESITE=none, SESSION_COOKIE_SECURE=true
+SESSION_COOKIE_SAMESITE = os.getenv("SESSION_COOKIE_SAMESITE", "lax").strip().lower()
+SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "").strip().lower() in (
+    "1",
+    "true",
+    "yes",
+    "on",
+)
+
 # CORS — the browser calls this backend directly when the frontend is built
 # with NEXT_PUBLIC_API_BASE (docker deployment). Cross-origin fetches only
 # carry/receive the admin session cookie when the exact origin is echoed
