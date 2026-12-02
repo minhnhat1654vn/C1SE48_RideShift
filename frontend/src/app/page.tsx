@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import { Landmark, Leaf, Loader2, MapPin, MapPinned, ShieldCheck } from 'lucide-react'
 import { Toaster as SonnerToaster } from 'sonner'
-import { apiFetch } from '@/lib/api'
+import { apiFetch, apiUrl } from '@/lib/api'
 import type { CityDto, LezZoneDto } from '@/lib/types'
 import { FALLBACK_CITIES } from '@/lib/city-fallback'
 import { useCityStore } from '@/lib/city-store'
@@ -140,10 +140,11 @@ export default function Home() {
     setZonesVersion((v) => v + 1)
   }, [])
 
-  // Tự phục hồi backend: pings /api/backend-keepalive when mounted and periodically.
+  // Health ping: Docker/Vercel gọi {API_BASE}/health, gateway sandbox gọi /health
+  // qua XTransformPort — vừa kiểm tra backend vừa giữ ấm free-tier (Render/Neon).
   useEffect(() => {
     const ping = () => {
-      fetch('/api/backend-keepalive', { cache: 'no-store' }).catch(() => null)
+      fetch(apiUrl('/health'), { cache: 'no-store' }).catch(() => null)
     }
     ping()
     const timer = setInterval(ping, 45_000)

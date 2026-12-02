@@ -48,14 +48,21 @@ def set_session_cookie(response: Response, token: str) -> None:
         token,
         max_age=config.SESSION_TTL_SECONDS,
         httponly=True,
-        samesite="lax",
+        samesite=config.SESSION_COOKIE_SAMESITE,
+        secure=config.SESSION_COOKIE_SECURE,
         path="/",
     )
 
 
 def clear_session_cookie(response: Response) -> None:
     response.set_cookie(
-        config.SESSION_COOKIE, "", max_age=0, httponly=True, samesite="lax", path="/"
+        config.SESSION_COOKIE,
+        "",
+        max_age=0,
+        httponly=True,
+        samesite=config.SESSION_COOKIE_SAMESITE,
+        secure=config.SESSION_COOKIE_SECURE,
+        path="/",
     )
 
 
