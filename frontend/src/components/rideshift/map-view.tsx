@@ -1677,12 +1677,6 @@ function WardPanelCard({
             {weather == null ? 'Đang tải…' : weather.rain != null ? `${weather.rain} mm` : 'Không có dữ liệu'}
           </span>
         </div>
-        <p className="mt-1 text-[10px] leading-snug text-muted-foreground">
-          {showAqiSection
-            ? 'AQI: trạm đo thật gần nhất → nội suy → mô hình Open-Meteo (cache 30 phút, US-19) · '
-            : ''}
-          Thời tiết: Open-Meteo
-        </p>
       </div>
     </aside>
   )

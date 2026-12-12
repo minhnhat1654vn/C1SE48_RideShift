@@ -97,7 +97,7 @@ export function LezBadge({ overall }: { overall: AnalyzeResponse['lez']['overall
   if (overall === 'partial')
     return (
       <Badge className="bg-amber-100 text-amber-800 border border-amber-200">
-        Giao một phần với LEZ
+        Giao một phần
       </Badge>
     )
   return (
@@ -251,7 +251,7 @@ export function ComplianceCard({
         )}
         {compliance.rules.length > 0 && (
           <div>
-            <div className="text-sm font-medium mb-1.5">Quy định LEZ áp dụng (US-17)</div>
+            <div className="text-sm font-medium mb-1.5">Quy định LEZ áp dụng</div>
             <ul className="space-y-1.5">
               {compliance.rules.map((r, i) => (
                 <li
@@ -313,21 +313,6 @@ export function AirQualityCard({ air }: { air: AnalyzeResponse['airQuality'] }) 
             : air.aqi <= 200
               ? 'Không tốt cho sức khỏe'
               : 'Nguy hại'
-  // Task 63: chuỗi nguồn mới — trạm thật → nội suy → mô hình → cache → estimate
-  const sourceLabel =
-    air.source === 'station'
-      ? 'Trạm đo thật'
-      : air.source === 'interpolated'
-        ? 'Nội suy từ trạm đo thật'
-        : air.source === 'open-meteo'
-          ? 'Mô hình Open-Meteo (CAMS)'
-          : air.source === 'live'
-            ? 'Open-Meteo API (trực tiếp)'
-            : air.source === 'cache'
-              ? 'Dữ liệu cache'
-              : air.source === 'estimate'
-                ? 'Mô hình ước tính'
-                : 'Không khả dụng'
   // US-19: with neither live data nor a cache/estimate the backend reports
   // source 'unavailable' (or null numbers) — show a notice, never fake tiles.
   const unavailable = air.source === 'unavailable' || air.aqi == null
@@ -362,19 +347,6 @@ export function AirQualityCard({ air }: { air: AnalyzeResponse['airQuality'] }) 
                   </div>
                 )}
               </div>
-            </div>
-            <div className="flex gap-4 text-sm">
-              <span>
-                PM2.5: <strong>{air.pm25 ?? '—'}</strong> µg/m³
-              </span>
-              <span>
-                PM10: <strong>{air.pm10 ?? '—'}</strong> µg/m³
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <Badge variant="outline" className="text-xs">
-                Nguồn: {sourceLabel}
-              </Badge>
             </div>
             {air.notice && (
               <Alert className="border-amber-300 bg-amber-50 text-amber-900 py-2">
@@ -654,10 +626,6 @@ function RecommendationRow({
                     <span className="w-24 shrink-0 text-right tabular-nums">{c.display}</span>
                   </div>
                 ))}
-                <p className="pt-1 text-[11px] text-muted-foreground">
-                  Chấm điểm đa tiêu chí TOPSIS: mỗi tiêu chí được chuẩn hóa, gán trọng số và so với
-                  giải pháp lý tưởng. Thanh cao hơn = đóng góp tốt hơn vào tổng điểm.
-                </p>
               </div>
             </details>
           )}

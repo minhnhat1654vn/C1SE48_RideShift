@@ -1058,7 +1058,7 @@ export default function ZonesTab({ zones, onZonesChanged }: ZonesTabProps) {
           <SheetHeader>
             <SheetTitle>Sửa vùng LEZ</SheetTitle>
             <SheetDescription>
-              Cập nhật tên và mô tả của vùng (US-32). Đa giác và trạng thái áp dụng được quản lý
+              Cập nhật tên và mô tả của vùng. Đa giác và trạng thái áp dụng được quản lý
               ở bảng danh sách.
             </SheetDescription>
           </SheetHeader>

@@ -441,8 +441,7 @@ export function RulesTab({ zones, modes }: RulesTabProps) {
           Quy định
         </CardTitle>
         <CardDescription>
-          Hạn chế phương tiện theo từng vùng LEZ (US-23). Phương tiện bị cấm không bao giờ được
-          đề xuất trong vùng; quy định có điều kiện chỉ áp dụng trong khung giờ và ngày đã chọn.
+          Hạn chế phương tiện theo từng vùng LEZ.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
@@ -665,7 +664,7 @@ export function RulesTab({ zones, modes }: RulesTabProps) {
           <SheetHeader>
             <SheetTitle>Sửa quy định</SheetTitle>
             <SheetDescription>
-              Cập nhật loại hạn chế, khung giờ, ngày áp dụng và trạng thái của quy định (US-32).
+              Cập nhật loại hạn chế, khung giờ, ngày áp dụng và trạng thái của quy định.
             </SheetDescription>
           </SheetHeader>
           {editingRule && (
@@ -956,7 +955,7 @@ function AddRuleDialog({ zones, modes, onCreated, open, onOpenChange }: AddRuleD
         <DialogHeader>
           <DialogTitle>Thêm quy định</DialogTitle>
           <DialogDescription>
-            Hạn chế một loại phương tiện trong vùng LEZ (US-24). Trình tư vấn sẽ tuân theo quy
+            Hạn chế một loại phương tiện trong vùng LEZ. Trình tư vấn sẽ tuân theo quy
             định này khi xếp hạng các đề xuất.
           </DialogDescription>
         </DialogHeader>
@@ -1297,7 +1296,7 @@ export function ModesWeightsTab({ onModesChanged }: ModesWeightsTabProps) {
           </CardTitle>
           <CardDescription>
             Tham số mặc định dùng cho xếp hạng TOPSIS. Phương tiện bị vô hiệu hóa không xuất hiện
-            trong đề xuất nhưng vẫn được liệt kê tại đây (US-33).
+            trong đề xuất nhưng vẫn được liệt kê tại đây.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -1349,7 +1348,7 @@ export function ModesWeightsTab({ onModesChanged }: ModesWeightsTabProps) {
             <EmptyState
               icon={<Bike className="size-6" />}
               title="Chưa có phương tiện nào"
-              description="Thêm phương tiện giao thông để trình tư vấn xếp hạng các đề xuất chuyến đi bằng TOPSIS (US-33)."
+              description="Thêm phương tiện giao thông để trình tư vấn xếp hạng các đề xuất chuyến đi bằng TOPSIS."
               action={
                 <Button
                   size="sm"
@@ -1387,7 +1386,6 @@ export function ModesWeightsTab({ onModesChanged }: ModesWeightsTabProps) {
                       <TableRow key={m.id} className={m.enabled ? '' : 'opacity-60'}>
                         <TableCell>
                           <p className="font-medium leading-tight">{m.name}</p>
-                          <p className="text-xs text-muted-foreground">{m.id}</p>
                         </TableCell>
                         <TableCell className="text-right tabular-nums">
                           {m.avgSpeedKmh.toLocaleString('vi-VN')}
@@ -1459,7 +1457,7 @@ export function ModesWeightsTab({ onModesChanged }: ModesWeightsTabProps) {
         <CardHeader>
           <CardTitle>Trọng số tiêu chí xếp hạng</CardTitle>
           <CardDescription>
-            Điều chỉnh mức độ ưu tiên từng tiêu chí TOPSIS của trình tư vấn (US-34). Tổng 7 trọng
+            Điều chỉnh mức độ ưu tiên từng tiêu chí TOPSIS của trình tư vấn. Tổng 7 trọng
             số phải đúng bằng 100%.
           </CardDescription>
         </CardHeader>
@@ -1754,8 +1752,8 @@ function ModeDialog({ open, onOpenChange, mode, modes, onSaved }: ModeDialogProp
           <DialogTitle>{mode ? 'Sửa phương tiện' : 'Thêm phương tiện'}</DialogTitle>
           <DialogDescription>
             {mode
-              ? 'Cập nhật tham số xếp hạng của phương tiện này (US-33). Phương tiện bị vô hiệu hóa vẫn được liệt kê tại đây nhưng bị ẩn với người dùng.'
-              : 'Tạo một phương tiện mới (US-33). Mã (ID) là duy nhất — nếu lưu với mã đã tồn tại, phương tiện đó sẽ được cập nhật thay vì tạo mới.'}
+              ? 'Cập nhật tham số xếp hạng của phương tiện này. Phương tiện bị vô hiệu hóa vẫn được liệt kê tại đây nhưng bị ẩn với người dùng.'
+              : 'Tạo một phương tiện mới. Mã (ID) là duy nhất — nếu lưu với mã đã tồn tại, phương tiện đó sẽ được cập nhật thay vì tạo mới.'}
           </DialogDescription>
         </DialogHeader>
 

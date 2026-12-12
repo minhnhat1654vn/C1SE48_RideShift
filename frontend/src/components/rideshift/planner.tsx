@@ -706,9 +706,10 @@ export default function TripPlanner({
         <button
           type="button"
           onClick={() => setCollapsed(false)}
-          className="absolute bottom-3 left-3 z-[1000] inline-flex items-center gap-2 rounded-full border bg-card/95 px-4 py-2.5 text-sm font-semibold shadow-lg backdrop-blur transition-colors hover:bg-accent"
+          className="absolute bottom-3 left-3 z-[1000] inline-flex items-center gap-2 rounded-full border bg-card/95 px-5 py-3 text-sm font-semibold shadow-lg backdrop-blur transition-colors hover:bg-accent sm:px-4 sm:py-2.5"
           aria-label="Mở lại bảng lập kế hoạch"
         >
+          <ChevronUp className="h-4 w-4 text-emerald-600" aria-hidden />
           <RouteIcon className="h-4 w-4 text-emerald-600" /> Lập kế hoạch chuyến đi
           {result && <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] text-white">có kết quả</span>}
         </button>
@@ -749,9 +750,9 @@ export default function TripPlanner({
                   onClick={() => setCollapsed(true)}
                   title="Thu gọn — xem toàn bộ bản đồ"
                   aria-label="Thu gọn bảng lập kế hoạch"
-                  className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:p-1.5"
                 >
-                  <Minus className="h-4 w-4" aria-hidden />
+                  <Minus className="h-5 w-5 sm:h-4 sm:w-4" aria-hidden />
                 </button>
               </div>
               <StepperNav step={step} onGo={setStep} hasOrigin={!!origin} hasDest={!!destination} />
@@ -1108,7 +1109,7 @@ export default function TripPlanner({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 px-2 text-xs"
+                    className="h-8 px-2.5 text-xs sm:h-7 sm:px-2"
                     onClick={() => setPanelView('form')}
                   >
                     ← Sửa thông tin
@@ -1126,12 +1127,12 @@ export default function TripPlanner({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-7 w-7"
+                    className="h-9 w-9 sm:h-7 sm:w-7"
                     title="Thu gọn — xem toàn bộ bản đồ"
                     aria-label="Thu gọn bảng kết quả"
                     onClick={() => setCollapsed(true)}
                   >
-                    <Minus className="h-3.5 w-3.5" />
+                    <Minus className="h-4 w-4" />
                   </Button>
                 </div>
               </div>
@@ -1244,7 +1245,7 @@ export default function TripPlanner({
                         <Card>
                           <CardHeader className="pb-2">
                             <CardTitle className="text-sm">
-                              Trọng số cơ bản do quản trị viên thiết lập, điều chỉnh theo ưu tiên của bạn (US-20)
+                              Trọng số cơ bản do quản trị viên thiết lập, điều chỉnh theo ưu tiên của bạn
                             </CardTitle>
                           </CardHeader>
                           <CardContent className="space-y-1.5">
