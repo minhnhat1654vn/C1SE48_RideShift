@@ -1,8 +1,0 @@
-mode_id,trips,avg_distance_km,avg_speed_kmh,avg_cost_per_km
-bicycle,1272,4.022,9.667,
-bus,420,6.19,12.939,
-electric_motorbike,1456,4.532,11.514,
-gasoline_motorbike,14680,7.645,16.895,
-private_car,6888,8.591,16.321,
-taxi,339,4.798,9.71,
-walking,531,1.606,7.85,

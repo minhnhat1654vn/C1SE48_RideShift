@@ -169,7 +169,7 @@ Mật khẩu:      admin123
 - `docs/db.md`, `docs/db-schema.sql`, `docs/db-erd.png` — mô hình dữ liệu & ERD
 - `docs/tech-stack.md` — đối chiếu công nghệ với đề xuất
 - `docs/project-documents/` — Đề xuất, Kế hoạch dự án, Product Backlog, User Story
-- `docs/data-sources/` — quy định Vành đai 1 (TXT), ranh giới 34 phường/xã Hà Nội (GeoJSON)
+- `docs/data-sources/` — quy định Vành đai 1 (TXT); ranh giới phường/xã dùng bản chính tại `backend/data/` và `frontend/public/data/`
 - Swagger API: http://localhost:8000/docs
 
 ## 🗺️ Dữ liệu & nguồn bên ngoài

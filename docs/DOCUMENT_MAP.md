@@ -28,7 +28,7 @@
 | Tài liệu | Nội dung | Mục đích |
 |---|---|---|
 | `data-sources/quy_dinh_vanh_dai_1.txt` | **Chính sách chính thức**: cấm xe máy xăng trong Vành đai 1, 24/7, hiệu lực 01/07/2026; ô tô cá nhân KHÔNG cấm (chỉ phí); thí điểm cuốn chiếu từ Hoàn Kiếm | Nguồn sự thật cho `policy_rule` |
-| `data-sources/Hà Nội (phường xã) - 34.geojson` | 126 đơn vị hành chính cấp xã/phường (sáp nhập 2025): mã, tên, dân số, diện tích, mật độ | Lớp nền bản đồ 3D (`frontend/public/data/hanoi-wards.geojson` = cùng 126 features) |
+| `data-sources/Hà Nội (phường xã) - 34.geojson` | *(đã bỏ khỏi repo — trùng 100% với `backend/data/hanoi-wards.geojson`, bản chính cho lớp nền bản đồ 3D)* | — |
 
 ## Nhóm D — Tư liệu / công cụ
 
@@ -37,7 +37,7 @@
 | `db-erd.html` + `db-erd.png` | ERD 11 bảng, 3 FK cứng + tham chiếu logic | Tài liệu thiết kế DB (Deliverable) | 🟡 đúng cấu trúc; 🔴 header PNG ghi path cũ `mini-services/...` |
 | `db-schema.sql` | Schema + comment mapping US | Bản export chú thích | 🟡 bản copy thứ 3 của schema (chỉ khác comment) — rủi ro drift |
 | `shot_erd.py` | Playwright render ERD PNG | Regenerate ERD | 🟢 |
-| `prototypes/RideShift_HaNoi_2Layers.html` | Demo GIS 2 lớp (Leaflet standalone) | UI prototype sớm (Deliverable UI_Design) | 🟢 historical |
+| `prototypes/RideShift_HaNoi_2Layers.html` | *(đã bỏ khỏi repo bản nộp — UI prototype historical, xem lại qua lịch sử commit)* | — | 🟢 historical |
 
 ## Mâu thuẫn / drift đã phát hiện (tóm tắt)
 
